@@ -41,7 +41,7 @@ the rubout (backspace) key.
 
 ## Loading it
 
-- `dist/trail.woz.txt` is a WozMon hex dump. Paste or send it to the
+- `Hex-dump/trail.woz.txt` is a WozMon hex dump. Paste or send it to the
   WozMon prompt (over serial, or with your emulator's paste feature). The
   last line, `0280R`, starts the game.
 - `dist/trail.bin` is the raw binary for emulators that load binaries
