@@ -38,6 +38,6 @@ $(B)/trail.sim: $(SRC_HOST) src/io.h | $(B)
 	$(CL65) -t sim6502 $(CFLAGS) --obj-path $(B) -o $@ $(SRC_HOST)
 
 clean:
-	rm -rf $(B) src/*.
+	rm -rf $(B) src/*.o
 
 .PHONY: all host sim clean
