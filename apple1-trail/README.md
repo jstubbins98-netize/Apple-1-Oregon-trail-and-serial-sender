@@ -41,12 +41,41 @@ the rubout (backspace) key.
 
 ## Loading it
 
-- `Hex-dump/trail.woz.txt` is a WozMon hex dump. Paste or send it to the
+- `dist/trail.woz.txt` is a WozMon hex dump. Paste or send it to the
   WozMon prompt (over serial, or with your emulator's paste feature). The
   last line, `0280R`, starts the game.
-  
+- `dist/trail.bin` is the raw binary for emulators that load binaries
+  directly. Load it at `$0280` and run `280R`.
+
 When the game ends and you choose not to play again, it returns to the
 WozMon prompt.
+
+### Sending it to a Replica 1 Plus over USB
+
+The `serial` folder (next to this `apple1-trail` folder) has a small desktop
+app, `replica1_loader.py`, that types the program into WozMon over the
+Replica's USB serial port (9600 baud, 8N1) and then starts it. It needs
+Python 3 with Tk and pyserial. From the `serial` folder, run
+`pip install -r requirements.txt`. On a Mac with Homebrew Python, also run
+`brew install python-tk`; Python from python.org already includes Tk.
+
+1. Plug in the Replica 1 Plus and close any terminal program using its port.
+2. Run `python3 replica1_loader.py` from the `serial` folder.
+3. Pick the serial port (on a Mac, the `/dev/cu.usbserial-...` one) and the
+   program file (`apple1-trail/dist/trail.bin`).
+4. Press RESET on the Replica so the WozMon `\` prompt shows, then click Send.
+
+The app waits for the Replica to echo each character back before sending
+the next one, because WozMon loses characters that arrive while it is busy.
+A single lost character shifts every byte after it, and the game then prints
+garbage. After sending, it reads the program back from the Replica's memory,
+re-sends any lines that came out wrong, and only starts the game once every
+byte matches. While it runs, the Replica's screen fills with hex: that is
+WozMon's normal reply to each line and to the read-back, not an error.
+
+If the check keeps failing, raise the line delay (default 200 ms), or turn
+off "Wait for echo" to use fixed delays (50 ms per character, as the Replica
+manual recommends). Untick "Run when done" to load without starting.
 
 ## Building
 
