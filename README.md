@@ -44,8 +44,7 @@ pip3 install -r requirements.txt
 python3 serial_sender.py
 ```
 
-It needs Python 3 with Tk. On a Mac with Homebrew Python, also run
-`brew install python-tk`.
+It needs Python 3 with Tk.
 
 See [`serial/README.md`](serial/README.md) for setup on each system,
 settings, and troubleshooting.
@@ -55,16 +54,10 @@ settings, and troubleshooting.
 1. Plug the Replica 1 Plus into your computer by USB.
 2. Start Serial Sender: `cd serial && python3 serial_sender.py`.
 3. Pick the serial port. On a Mac, choose the `/dev/cu.usbserial-...` port.
-4. Pick `apple1-trail/dist/trail.bin` as the program file.
+4. Pick `../trail.bin` as the program file.
 5. Press RESET on the Replica so the WozMon `\` prompt shows.
 6. Click Send. The game starts by itself once every byte has been checked.
    Sending the full game takes several minutes.
 
 Play on the Replica's own keyboard and screen, or open a terminal on the
 same serial port at 9600 baud.
-
-## Other folders
-
-The `artifacts/`, `lib/` and `scripts/` folders and the pnpm files come
-from the Replit workspace template. Neither the game nor Serial Sender uses
-them.
