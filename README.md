@@ -19,12 +19,8 @@ after 12 days.
 
 - Needs an Apple-1, replica or emulator with at least 16K of RAM and WozMon.
 - The program is about 13.5K and loads and runs at `$0280`.
-- Ready-to-use files are in `apple1-trail/dist/`:
-  - `trail.bin` is the raw binary.
-  - `trail.woz.txt` is a WozMon hex dump you can paste into a terminal or
-    emulator.
 
-To rebuild it, you need [cc65](https://cc65.github.io/) and Node.js:
+To build it, you need [cc65](https://cc65.github.io/) and Node.js:
 
 ```
 cd apple1-trail
