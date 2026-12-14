@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""replica1_loader.py - a small window for sending programs to a Replica 1 Plus.
+"""serial_sender.py - Serial Sender: a small window for sending programs to a
+Replica 1 Plus.
 
 Pick the serial port and the program binary (e.g. apple1-trail/dist/trail.bin),
 press RESET on the Replica so the WozMon "\\" prompt shows, then click Send.
@@ -35,7 +36,7 @@ BAUDS = ("1200", "2400", "4800", "9600", "19200", "38400", "57600", "115200")
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Replica 1 Loader")
+        self.title("Serial Sender")
         self.minsize(560, 480)
         self.events = queue.Queue()     # worker thread -> UI
         self.cancel = threading.Event()

@@ -16,7 +16,7 @@ and the program then prints garbage. To prevent that, the transfer:
 
 The program is only started once every byte matches.
 
-This module has no user interface. The GUI (replica1_loader.py) runs
+This module has no user interface. The Serial Sender app (serial_sender.py) runs
 `Transfer.run()` on a worker thread and receives updates via callbacks.
 """
 import re
